@@ -1,0 +1,207 @@
+{
+  "users": [
+    {
+      "id": "user_maya",
+      "username": "maya.moves",
+      "passwordSalt": "",
+      "passwordHash": "",
+      "bio": "Collecting little moments and big skies.",
+      "createdAt": "2026-11-21T06:14:29.184Z"
+    },
+    {
+      "id": "user_jules",
+      "username": "jules.jpg",
+      "passwordSalt": "",
+      "passwordHash": "",
+      "bio": "Somewhere between a coffee and a camera roll.",
+      "createdAt": "2026-11-21T06:14:29.184Z"
+    },
+    {
+      "id": "user_ari",
+      "username": "ari.builds",
+      "passwordSalt": "",
+      "passwordHash": "",
+      "bio": "Making things, breaking things, learning loudly.",
+      "createdAt": "2026-11-21T06:14:29.184Z"
+    },
+    {
+      "id": "user_sam",
+      "username": "sam.afterhours",
+      "passwordSalt": "",
+      "passwordHash": "",
+      "bio": "A little bit of everything, usually at 2am.",
+      "createdAt": "2026-11-21T06:14:29.184Z"
+    },
+    {
+      "id": "user_nia",
+      "username": "nia.notes",
+      "passwordSalt": "",
+      "passwordHash": "",
+      "bio": "Finding the good light, wherever I land.",
+      "createdAt": "2026-11-21T06:14:29.184Z"
+    },
+    {
+      "id": "user_b376504d-f78e-41f9-9612-d4219f8aa2e8",
+      "username": "ramyameghana",
+      "passwordSalt": "a16920e90fef2f6afcf4997b6a93aa55",
+      "passwordHash": "f62e76ed288df47f0fc481d3172b0110396e14f08c0fef90e305c3ead7fe345f20dfac076522292bef842120b7425676a8e3d0aa3982ec946cac0e51b3100c46",
+      "bio": "New here. Catching the moment.",
+      "createdAt": "2026-12-21T06:17:20.260Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post_seed_1",
+      "userId": "user_maya",
+      "text": "First light in Lisbon, no plans and nowhere to be. 🌤️",
+      "mood": "Travel",
+      "createdAt": "2026-12-21T04:14:29.184Z",
+      "expiresAt": "2026-12-22T04:14:29.184Z"
+    },
+    {
+      "id": "post_seed_2",
+      "userId": "user_jules",
+      "text": "Today’s agenda: slow coffee, softer playlist, absolutely no rush.",
+      "mood": "Chill",
+      "createdAt": "2026-12-21T01:14:29.184Z",
+      "expiresAt": "2026-12-22T01:14:29.184Z"
+    },
+    {
+      "id": "post_seed_3",
+      "userId": "user_ari",
+      "text": "That tiny bug I chased all morning? One missing semicolon. We move.",
+      "mood": "Grind",
+      "createdAt": "2026-12-20T22:14:29.184Z",
+      "expiresAt": "2026-12-21T22:14:29.184Z"
+    },
+    {
+      "id": "post_seed_4",
+      "userId": "user_sam",
+      "text": "Said I’d have a quiet night. Somehow we’re watching sunrise at the pier.",
+      "mood": "Chaos",
+      "createdAt": "2026-12-20T19:14:29.184Z",
+      "expiresAt": "2026-12-21T19:14:29.184Z"
+    },
+    {
+      "id": "post_seed_5",
+      "userId": "user_nia",
+      "text": "Window seat views never get old. Next stop: wherever the train goes.",
+      "mood": "Travel",
+      "createdAt": "2026-12-20T16:14:29.184Z",
+      "expiresAt": "2026-12-21T16:14:29.184Z"
+    },
+    {
+      "id": "post_seed_6",
+      "userId": "user_ari",
+      "text": "Shipped the first version. It’s scrappy, it’s real, it’s out there. ✨",
+      "mood": "Grind",
+      "createdAt": "2026-12-20T13:14:29.184Z",
+      "expiresAt": "2026-12-21T13:14:29.184Z"
+    },
+    {
+      "id": "post_seed_7",
+      "userId": "user_jules",
+      "text": "A book, a blanket, and the kind of rain that makes the whole city exhale.",
+      "mood": "Chill",
+      "createdAt": "2026-12-20T10:14:29.184Z",
+      "expiresAt": "2026-12-21T10:14:29.184Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment_seed_1",
+      "postId": "post_seed_1",
+      "userId": "user_jules",
+      "text": "Adding this to my someday list 🧡",
+      "createdAt": "2026-12-21T05:14:29.184Z"
+    },
+    {
+      "id": "comment_seed_2",
+      "postId": "post_seed_1",
+      "userId": "user_nia",
+      "text": "The light there is unreal!",
+      "createdAt": "2026-12-21T05:24:29.184Z"
+    },
+    {
+      "id": "comment_seed_3",
+      "postId": "post_seed_3",
+      "userId": "user_sam",
+      "text": "The semicolon wins again 😂",
+      "createdAt": "2026-12-21T04:14:29.184Z"
+    },
+    {
+      "id": "comment_seed_4",
+      "postId": "post_seed_5",
+      "userId": "user_maya",
+      "text": "Train window seat club 🚆",
+      "createdAt": "2026-12-21T02:14:29.184Z"
+    }
+  ],
+  "likes": [
+    {
+      "postId": "post_seed_1",
+      "userId": "user_jules"
+    },
+    {
+      "postId": "post_seed_1",
+      "userId": "user_nia"
+    },
+    {
+      "postId": "post_seed_2",
+      "userId": "user_maya"
+    },
+    {
+      "postId": "post_seed_3",
+      "userId": "user_sam"
+    },
+    {
+      "postId": "post_seed_3",
+      "userId": "user_nia"
+    },
+    {
+      "postId": "post_seed_5",
+      "userId": "user_maya"
+    },
+    {
+      "postId": "post_seed_6",
+      "userId": "user_jules"
+    },
+    {
+      "postId": "post_seed_7",
+      "userId": "user_sam"
+    },
+    {
+      "postId": "post_seed_1",
+      "userId": "user_b376504d-f78e-41f9-9612-d4219f8aa2e8"
+    }
+  ],
+  "follows": [
+    {
+      "followerId": "user_maya",
+      "followingId": "user_jules"
+    },
+    {
+      "followerId": "user_jules",
+      "followingId": "user_maya"
+    },
+    {
+      "followerId": "user_ari",
+      "followingId": "user_sam"
+    },
+    {
+      "followerId": "user_nia",
+      "followingId": "user_maya"
+    },
+    {
+      "followerId": "user_sam",
+      "followingId": "user_ari"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "46ff8747c9072c7c254f30ba0d408611e3fa12b2005ef38eaac008f9d0a13ccf",
+      "userId": "user_b376504d-f78e-41f9-9612-d4219f8aa2e8",
+      "expiresAt": "2027-01-20T06:17:20.261Z"
+    }
+  ]
+}
