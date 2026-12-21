@@ -1,0 +1,2 @@
+Django>=5.2,<6.0
+django-browser-reload>=1.18,<2.0
