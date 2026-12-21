@@ -1,0 +1,11 @@
+{% extends "boutique/base.html" %}
+{% block title %}Sign in | The Wishlist{% endblock %}
+{% block content %}
+<section class="account-page"><div class="account-card"><span class="account-flower">❋</span><p class="eyebrow">WELCOME BACK</p><h1>Your boutique,<br><em>your way.</em></h1><p class="account-intro">Sign in to continue to The Wishlist.</p>
+    <form method="post" class="account-form">{% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}<div class="field-wrap"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>{% endfor %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+        <button class="button button-maroon button-full" type="submit">SIGN IN <span>→</span></button>
+    </form><p class="account-switch">New to the boutique? <a href="{% url 'signup' %}">Create an account</a></p></div></section>
+{% endblock %}

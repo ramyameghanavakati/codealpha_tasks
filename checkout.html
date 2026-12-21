@@ -1,0 +1,32 @@
+{% extends "boutique/base.html" %}
+{% block title %}Checkout | The Wishlist{% endblock %}
+{% block content %}
+<section class="page-banner"><p class="eyebrow">ALMOST YOURS</p><h1>Delivery <em>details</em></h1><p>Tell us where to send your special pieces.</p></section>
+<section class="checkout-layout section-shell">
+    <form class="checkout-form" method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="payment_method" value="cod">
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-section-title"><span>01</span><div><h2>Where shall we send it?</h2><p>We will deliver your order with care.</p></div></div>
+        <div class="form-grid">
+            {% for field in form %}
+                {% if field.name != "payment_method" %}
+                <div class="field-wrap {% if field.name == 'address' %}field-wide{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+                    {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="form-section-title payment-title"><span>02</span><div><h2>A simple, secure way to pay</h2><p>Pay in cash when your order arrives.</p></div></div>
+        <div class="payment-choice"><span class="payment-radio"></span><span><strong>Cash on delivery</strong><small>Pay at your doorstep when your parcel arrives.</small></span><span class="payment-symbol">₹</span></div>
+        <button class="button button-maroon button-full checkout-submit" type="submit">PLACE MY ORDER <span>→</span></button>
+        <p class="checkout-reassurance">Your details are used only to fulfil this order.</p>
+    </form>
+    <aside class="checkout-summary"><p class="eyebrow">YOUR SELECTION</p><h2>Beautiful things,<br>chosen by you.</h2>
+        {% for item in items %}<div class="checkout-line"><img src="{{ item.product.image_url }}" alt=""><div><strong>{{ item.product.name }}</strong><small>Qty {{ item.quantity }}</small></div><span>₹{{ item.line_total|floatformat:0 }}</span></div>{% endfor %}
+        <div class="summary-row"><span>Subtotal</span><strong>₹{{ total|floatformat:0 }}</strong></div><div class="summary-row"><span>Shipping</span><strong>{% if total >= 10000 %}Complimentary{% else %}At delivery{% endif %}</strong></div><div class="summary-row summary-total"><span>Total</span><strong>₹{{ total|floatformat:0 }}</strong></div>
+        <a href="{% url 'cart' %}" class="continue-link">← &nbsp; Return to your bag</a>
+    </aside>
+</section>
+{% endblock %}

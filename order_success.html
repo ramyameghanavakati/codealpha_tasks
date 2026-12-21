@@ -1,0 +1,9 @@
+{% extends "boutique/base.html" %}
+{% block title %}Order received | The Wishlist{% endblock %}
+{% block content %}
+<section class="account-page order-confirmation"><div class="account-card"><span class="success-seal">✓</span><p class="eyebrow">WITH LOVE, FROM OUR BOUTIQUE</p><h1>Your order is<br><em>on its way.</em></h1><p class="account-intro">Thank you, {{ order.full_name }}. We have received your order and will be in touch at {{ order.email }}.</p>
+    <div class="confirmation-number"><span>ORDER NUMBER</span><strong>#{{ order.id }}</strong></div>
+    <div class="confirmation-items">{% for item in order.items.all %}<div><span>{{ item.quantity }} × {{ item.product_name }}</span><strong>₹{{ item.line_total|floatformat:0 }}</strong></div>{% endfor %}</div>
+    <div class="summary-row summary-total"><span>Total · Cash on delivery</span><strong>₹{{ order.total_amount|floatformat:2 }}</strong></div>
+    <a class="button button-maroon button-full" href="{% url 'home' %}">BACK TO THE BOUTIQUE <span>→</span></a></div></section>
+{% endblock %}

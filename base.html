@@ -1,0 +1,80 @@
+{% load static %}
+{% load django_browser_reload %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4a101d">
+    <meta name="description" content="Discover heirloom-quality Indian occasion wear and thoughtfully chosen artisan pieces at The Wishlist.">
+    <title>{% block title %}The Wishlist | Indian Occasion Wear{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'boutique/style.css' %}?v=5">
+    <script src="{% static 'boutique/store.js' %}?v=5" defer></script>
+    {% if debug %}{% django_browser_reload_script %}{% endif %}
+</head>
+<body>
+    <div class="announcement"><span>✦</span> Complimentary shipping on orders over ₹10,000 <span>✦</span></div>
+    <header class="site-header">
+        <div class="header-main">
+            <a class="wishlist-brand" href="{% url 'home' %}" aria-label="The Wishlist home">
+                <span class="wishlist-brand-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" focusable="false">
+                        <circle cx="32" cy="32" r="28"></circle>
+                        <circle cx="32" cy="32" r="22"></circle>
+                        <path d="M32 13c4 7 4 11 0 16-4-5-4-9 0-16Zm0 38c-4-7-4-11 0-16 4 5 4 9 0 16ZM13 32c7-4 11-4 16 0-5 4-9 4-16 0Zm38 0c-7 4-11 4-16 0 5-4 9-4 16 0ZM19 19c8 2 11 5 12 11-6-1-9-4-12-11Zm26 26c-8-2-11-5-12-11 6 1 9 4 12 11Zm0-26c-2 8-5 11-11 12 1-6 4-9 11-12Zm-26 26c2-8 5-11 11-12-1 6-4 9-11 12Z"></path>
+                        <circle class="emblem-center" cx="32" cy="32" r="4"></circle>
+                    </svg>
+                </span>
+                <span class="wishlist-brand-copy"><span>THE WISHLIST</span><small>Heirloom Edit</small></span>
+            </a>
+            <form class="search-form" action="{% url 'home' %}" method="get" role="search">
+                <label class="sr-only" for="site-search">Search the collection</label>
+                <input id="site-search" type="search" name="q" value="{{ query|default:'' }}" placeholder="Search sarees, occasion wear...">
+                <button aria-label="Search" type="submit">⌕</button>
+            </form>
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <span class="welcome-note">Namaste, {{ user.first_name|default:user.username }}</span>
+                    <a class="text-action account-orders-link" href="{% url 'my_orders' %}">My Orders</a>
+                    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="text-action" type="submit">Sign out</button></form>
+                {% else %}
+                    <a class="text-action" href="{% url 'login' %}">Sign in</a>
+                {% endif %}
+                <a class="bag-link" href="{% url 'cart' %}" aria-label="Shopping bag, {{ cart_count }} items">
+                    <span aria-hidden="true">♧</span><span class="bag-label">Bag</span><span class="bag-count">{{ cart_count }}</span>
+                </a>
+            </div>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{% url 'home' %}#collection">THE COLLECTION</a>
+            <a href="{% url 'home' %}?category=Sarees#collection">SAREES</a>
+            <a href="{% url 'home' %}?category=Kurtis#collection">KURTIS</a>
+            <a href="{% url 'home' %}?category=Kurta%20Sets#collection">KURTA SETS</a>
+            <a href="{% url 'home' %}?category=Anarkalis#collection">ANARKALIS</a>
+            <a href="{% url 'home' %}?category=Lehengas#collection">LEHENGAS</a>
+            <a href="{% url 'home' %}?category=Jewellery#collection">JEWELLERY</a>
+        </nav>
+    </header>
+
+    {% if messages %}
+    <div class="message-stack" aria-live="polite">
+        {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+    {% endif %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand"><span class="footer-flower">❋</span><h2>The Wishlist</h2><p>Heirloom Edit · Tradition, lovingly woven into every occasion.</p></div>
+            <div><h3>THE BOUTIQUE</h3><a href="{% url 'home' %}#collection">Our collection</a><a href="{% url 'signup' %}">Create an account</a></div>
+            <div><h3>HERE TO HELP</h3><p>Questions about your order?</p><a href="mailto:hello@thewishlist.example">Write to our team</a></div>
+            <div class="footer-news"><h3>A NOTE FROM THE BOUTIQUE</h3><p>New heirlooms, styling notes and little moments of celebration.</p><span>Made with care in India · Shipped with love</span></div>
+        </div>
+        <div class="footer-bottom"><span>© {% now "Y" %} The Wishlist</span><span>CRAFTED FOR YOUR MOST BEAUTIFUL MOMENTS</span><span>Cash on delivery available</span></div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+{% block title %}The Wishlist | South Indian Heirlooms{% endblock %}
+{% block content %}
+<section class="hero hero-south">
+    <div class="hero-image">
+        <img class="hero-photo"
+             src="{% static 'boutique/images/ramya-kanjivaram-product.jpeg' %}"
+             alt="Full-length South Indian bride in a red Kanchi silk saree with gold zari pleats and traditional temple jewellery"
+             fetchpriority="high">
+    </div>
+    <div class="hero-wash"></div>
+    <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span>✦</span> THE SOUTHERN HEIRLOOM EDIT <span>✦</span></p>
+        <h1>Tradition,<br><em>beautifully</em><br>woven.</h1>
+        <p class="hero-copy">
+            Kanjivaram silks, festive kurtis and heirloom details.<br>
+            Find the piece that feels like it was made for you.
+        </p>
+        <a class="button button-gold" href="#collection">
+            DISCOVER THE COLLECTION <span aria-hidden="true">→</span>
+        </a>
+        <div class="hero-note">
+            <span class="hero-note-line"></span>
+            MADE WITH REVERENCE. WORN WITH JOY.
+        </div>
+    </div>
+    <div class="hero-seal" aria-label="Made to be treasured">
+        <span>ROOTED<br>IN OUR<br><b>HERITAGE</b></span><i>✦</i>
+    </div>
+</section>
+
+<section class="trust-strip" aria-label="The Wishlist promise">
+    <div><span class="trust-icon">✿</span><span>ARTISAN DETAILS<small>Finishes inspired by tradition</small></span></div>
+    <div><span class="trust-icon">◇</span><span>CURATED IN INDIA<small>Celebrating craft and culture</small></span></div>
+    <div><span class="trust-icon">⌑</span><span>DELIVERED WITH CARE<small>From our boutique to your door</small></span></div>
+</section>
+
+<section class="category-showcase section-shell" aria-labelledby="category-title">
+    <div class="section-heading">
+        <p class="eyebrow">A CELEBRATION OF INDIAN CRAFT</p>
+        <h2 id="category-title">Find your <em>tradition</em></h2>
+        <span class="heading-flourish" aria-hidden="true">❧ &nbsp; ✦ &nbsp; ❧</span>
+    </div>
+    <div class="category-tiles">
+        <a class="category-tile tile-sarees" href="{% url 'home' %}?category=Sarees#collection">
+            <span class="tile-ornament" aria-hidden="true">❋</span><span>THE DRAPE</span><strong>Sarees</strong>
+        </a>
+        <a class="category-tile tile-kurtis" href="{% url 'home' %}?category=Kurtis#collection">
+            <span class="tile-ornament" aria-hidden="true">✿</span><span>EVERYDAY ELEGANCE</span><strong>Kurtis</strong>
+        </a>
+        <a class="category-tile tile-kurta-sets" href="{% url 'home' %}?category=Kurta%20Sets#collection">
+            <span class="tile-ornament" aria-hidden="true">✦</span><span>THOUGHTFULLY PAIRED</span><strong>Kurta Sets</strong>
+        </a>
+        <a class="category-tile tile-anarkalis" href="{% url 'home' %}?category=Anarkalis#collection">
+            <span class="tile-ornament" aria-hidden="true">✿</span><span>GRACE IN MOTION</span><strong>Anarkalis</strong>
+        </a>
+        <a class="category-tile tile-lehengas" href="{% url 'home' %}?category=Lehengas#collection">
+            <span class="tile-ornament" aria-hidden="true">❧</span><span>MADE FOR MOMENTS</span><strong>Lehengas</strong>
+        </a>
+        <a class="category-tile tile-jewellery" href="{% url 'home' %}?category=Jewellery#collection">
+            <span class="tile-ornament" aria-hidden="true">◇</span><span>THE FINISHING TOUCH</span><strong>Jewellery</strong>
+        </a>
+    </div>
+</section>
+
+<section class="collection section-shell" id="collection">
+    <div class="section-heading">
+        <p class="eyebrow">HANDPICKED FOR YOUR MOST BEAUTIFUL DAYS</p>
+        <h2>Pieces to <em>remember</em></h2>
+        <span class="heading-flourish" aria-hidden="true">❧ &nbsp; ✦ &nbsp; ❧</span>
+        <p class="section-intro">
+            Silk sarees, considered layers and keepsake jewellery, chosen with love.
+        </p>
+    </div>
+
+    <div class="collection-toolbar">
+        <div class="category-pills" aria-label="Filter products by category">
+            <a class="category-pill {% if not active_category %}is-active{% endif %}"
+               href="{% url 'home' %}#collection">All pieces</a>
+            {% for category in categories %}
+            <a class="category-pill {% if active_category == category %}is-active{% endif %}"
+               href="?category={{ category|urlencode }}#collection">{{ category }}</a>
+            {% endfor %}
+        </div>
+        <form class="sort-control" action="{% url 'home' %}#collection" method="get">
+            {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+            {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+            <label for="sort-products">Sort</label>
+            <select id="sort-products" name="sort" data-auto-submit>
+                <option value="featured" {% if sort_by == "featured" %}selected{% endif %}>Featured</option>
+                <option value="price-low" {% if sort_by == "price-low" %}selected{% endif %}>Price: low to high</option>
+                <option value="price-high" {% if sort_by == "price-high" %}selected{% endif %}>Price: high to low</option>
+                <option value="newest" {% if sort_by == "newest" %}selected{% endif %}>Newest</option>
+            </select>
+        </form>
+        <span class="result-count">{{ products|length }} PIECES</span>
+    </div>
+
+    {% if query %}
+    <p class="search-summary">
+        Showing results for <strong>“{{ query }}”</strong>
+        <a href="{% url 'home' %}#collection">Clear search</a>
+    </p>
+    {% endif %}
+
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <div class="product-image-wrap" data-card-gallery>
+                <a class="product-image-link" href="{% url 'product_detail' product.id %}"
+                   aria-label="View {{ product.name }}">
+                    <img class="product-main-img" data-card-main data-fallback-src="{{ product.image_url }}"
+                         src="{{ product.image_url }}"
+                         alt="{{ product.name }}" loading="lazy">
+                </a>
+                {% if product.gallery_images.all %}
+                <button class="product-card-arrow product-card-prev" type="button"
+                        data-card-step="-1" aria-label="Previous photo of {{ product.name }}">‹</button>
+                <button class="product-card-arrow product-card-next" type="button"
+                        data-card-step="1" aria-label="Next photo of {{ product.name }}">›</button>
+                {% endif %}
+                {% if product.is_featured %}
+                <span class="product-tag">BOUTIQUE FAVOURITE</span>
+                {% endif %}
+                {% if product.stock == 0 %}
+                <span class="stock-tag">SOLD OUT</span>
+                {% endif %}
+                <form action="{% url 'add_to_cart' product.id %}"
+                      method="post" class="quick-add">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" {% if product.stock == 0 %}disabled{% endif %}>
+                        {% if product.stock == 0 %}
+                        SOLD OUT
+                        {% else %}
+                        ADD TO BAG <span>＋</span>
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+            <div class="card-thumbs" role="group" aria-label="Photos of {{ product.name }}">
+                <button class="card-thumb is-active" type="button"
+                        data-card-thumb data-image-src="{{ product.image_url }}"
+                        data-fallback-src="{{ product.image_url }}"
+                        data-image-alt="{{ product.name }}" aria-label="Show main photo"
+                        aria-pressed="true">
+                    <img src="{{ product.image_url }}" data-fallback-src="{{ product.image_url }}" alt="" loading="lazy">
+                </button>
+                {% for photo in product.gallery_images.all %}
+                <button class="card-thumb" type="button"
+                        data-card-thumb data-image-src="{{ photo.image_url }}"
+                        data-fallback-src="{{ product.image_url }}"
+                        data-image-alt="{{ photo.alt_text|default:product.name }}"
+                        aria-label="Show photo {{ forloop.counter|add:1 }}"
+                        aria-pressed="false">
+                    <img src="{{ photo.image_url }}" data-fallback-src="{{ product.image_url }}" alt="" loading="lazy">
+                </button>
+                {% endfor %}
+            </div>
+            <div class="product-meta">
+                <span class="product-category">{{ product.category }}</span>
+                <span class="product-rating">✦ &nbsp; HANDPICKED</span>
+            </div>
+            <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+            <div class="product-price">
+                <span>₹{{ product.price|floatformat:0 }}</span>
+                {% if product.compare_at_price %}
+                <del>₹{{ product.compare_at_price|floatformat:0 }}</del>
+                <span class="discount-badge">{{ product.discount_percent }}% OFF</span>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-collection">
+            <span>❋</span>
+            <h3>No pieces found just yet</h3>
+            <p>Try a different search, or return to our full collection.</p>
+            <a class="button button-maroon" href="{% url 'home' %}#collection">
+                VIEW ALL PIECES
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="craft-note">
+    <span class="craft-note-motif" aria-hidden="true">✦ &nbsp; ❋ &nbsp; ✦</span>
+    <p class="eyebrow">A BOUTIQUE WITH HEART</p>
+    <h2>Honouring the hands<br>behind every <em>heirloom.</em></h2>
+    <p>
+        Our collections celebrate the colour, artistry and traditions of South
+        India. Each piece is selected to be worn with joy and treasured for years.
+    </p>
+    <a class="story-link" href="#collection">FIND YOUR PIECE <span>→</span></a>
+</section>
+{% endblock %}

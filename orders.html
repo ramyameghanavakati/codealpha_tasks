@@ -1,0 +1,55 @@
+{% extends "boutique/base.html" %}
+{% block title %}My Orders | The Wishlist{% endblock %}
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">YOUR BOUTIQUE ACCOUNT</p>
+    <h1>My <em>orders</em></h1>
+    <p>A little history of the beautiful things you have chosen.</p>
+</section>
+
+<section class="order-history section-shell">
+    {% for order in orders %}
+    <article class="order-history-card">
+        <div class="order-history-head">
+            <div>
+                <p class="eyebrow">ORDER #{{ order.id }}</p>
+                <strong>{{ order.created_at|date:"j F Y" }}</strong>
+            </div>
+            <span class="order-status order-status-{{ order.status }}">
+                {{ order.get_status_display }}
+            </span>
+        </div>
+        <div class="order-history-lines">
+            {% for item in order.items.all %}
+            <div class="order-history-line">
+                <span>{{ item.quantity }} × {{ item.product_name }}</span>
+                <strong>₹{{ item.line_total|floatformat:0 }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="order-history-total">
+            <span>{{ order.get_payment_method_display }} · Total</span>
+            <strong>₹{{ order.total_amount|floatformat:2 }}</strong>
+        </div>
+        <a class="order-detail-link" href="{% url 'order_detail' order.id %}">
+            VIEW ORDER DETAILS <span aria-hidden="true">→</span>
+        </a>
+    </article>
+    {% empty %}
+    <div class="order-history-empty">
+        <span class="empty-flower">❋</span>
+        <p class="eyebrow">YOUR STORY STARTS HERE</p>
+        <h2>No orders just yet</h2>
+        <p>Discover a festive kurti or a keepsake jewellery piece to begin.</p>
+        <div class="order-history-empty-links">
+            <a class="button button-maroon" href="{% url 'home' %}?category=Kurtis#collection">
+                SHOP KURTIS
+            </a>
+            <a class="button button-gold" href="{% url 'home' %}?category=Jewellery#collection">
+                SHOP JEWELLERY
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

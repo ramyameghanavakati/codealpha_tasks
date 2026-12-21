@@ -1,0 +1,29 @@
+{% extends "boutique/base.html" %}
+{% block title %}Your Bag | The Wishlist{% endblock %}
+{% block content %}
+<section class="page-banner"><p class="eyebrow">A LOVELY CHOICE</p><h1>Your <em>shopping bag</em></h1><p>Every piece is selected with you in mind.</p></section>
+<section class="cart-layout section-shell">
+    {% if items %}
+    <div class="cart-items">
+        {% for item in items %}
+        <article class="cart-item">
+            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">
+            <div class="cart-item-info"><span class="product-category">{{ item.product.category }}</span><h2>{{ item.product.name }}</h2><span class="cart-unit-price">₹{{ item.product.price|floatformat:0 }}</span></div>
+            <form class="quantity-form" action="{% url 'update_cart' item.product.id %}" method="post">{% csrf_token %}<label for="quantity-{{ item.product.id }}">Qty</label><input id="quantity-{{ item.product.id }}" name="quantity" type="number" min="0" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button type="submit" class="update-link">Update</button></form>
+            <div class="cart-line-total">₹{{ item.line_total|floatformat:0 }}<form action="{% url 'remove_from_cart' item.product.id %}" method="post">{% csrf_token %}<button class="remove-link" type="submit">Remove</button></form></div>
+        </article>
+        {% endfor %}
+    </div>
+    <aside class="cart-summary">
+        <p class="eyebrow">YOUR ORDER</p><h2>A little delight,<br>on its way.</h2>
+        <div class="summary-row"><span>Subtotal</span><strong>₹{{ total|floatformat:0 }}</strong></div>
+        <div class="summary-row"><span>Shipping</span><strong>{% if total >= 10000 %}Complimentary{% else %}Calculated at checkout{% endif %}</strong></div>
+        <p class="summary-note">Complimentary shipping on orders over ₹10,000.</p>
+        <a class="button button-maroon button-full" href="{% url 'checkout' %}">CONTINUE TO CHECKOUT <span>→</span></a>
+        <a class="continue-link" href="{% url 'home' %}#collection">← &nbsp; Continue exploring</a>
+    </aside>
+    {% else %}
+    <div class="empty-cart"><span class="empty-flower">❋</span><p class="eyebrow">YOUR BAG IS TAKING A BREATHER</p><h2>It feels a little<br><em>empty here.</em></h2><p>There are beautiful things waiting to be discovered.</p><a class="button button-maroon" href="{% url 'home' %}#collection">EXPLORE THE COLLECTION</a></div>
+    {% endif %}
+</section>
+{% endblock %}

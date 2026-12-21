@@ -1,0 +1,105 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ product.name }} | The Wishlist{% endblock %}
+{% block content %}
+<nav class="breadcrumbs section-shell" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}">Home</a><span> / </span>
+    <a href="{% url 'home' %}?category={{ product.category|urlencode }}#collection">{{ product.category }}</a>
+    <span> / </span><span>{{ product.name }}</span>
+</nav>
+
+<section class="product-detail-layout section-shell">
+    <div class="product-detail-photo">
+        <div class="product-gallery-main">
+            <img class="product-detail-image" data-gallery-main
+                 data-fallback-src="{{ product.image_url }}"
+                 src="{{ product.image_url }}" alt="{{ product.name }}">
+            <span class="photo-caption">SELECTED WITH CARE · THE WISHLIST</span>
+        </div>
+        <div class="product-gallery-thumbnails" role="group" aria-label="Product photos">
+            <button type="button" class="gallery-thumbnail is-active"
+                    data-gallery-src="{{ product.image_url }}"
+                    data-fallback-src="{{ product.image_url }}"
+                    data-gallery-alt="{{ product.name }}" aria-pressed="true">
+                <img src="{{ product.image_url }}" data-fallback-src="{{ product.image_url }}" alt="">
+                <span class="sr-only">Main product photo</span>
+            </button>
+            {% for photo in product.gallery_images.all %}
+            <button type="button" class="gallery-thumbnail"
+                    data-gallery-src="{{ photo.image_url }}"
+                    data-fallback-src="{{ product.image_url }}"
+                    data-gallery-alt="{{ photo.alt_text|default:product.name }}"
+                    aria-pressed="false">
+                <img src="{{ photo.image_url }}"
+                     data-fallback-src="{{ product.image_url }}"
+                     alt="{{ photo.alt_text|default:product.name }}" loading="lazy">
+                <span class="sr-only">Product photo {{ forloop.counter|add:1 }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="product-detail-copy">
+        <p class="eyebrow">{{ product.category|upper }} · SOUTHERN HEIRLOOM EDIT</p>
+        <h1>{{ product.name }}</h1>
+        <div class="detail-price">
+            <span>₹{{ product.price|floatformat:0 }}</span>
+            {% if product.compare_at_price %}
+            <del>₹{{ product.compare_at_price|floatformat:0 }}</del>
+            <span class="discount-badge">{{ product.discount_percent }}% OFF</span>
+            {% endif %}
+        </div>
+        <p class="detail-description">{{ product.description }}</p>
+        {% if product.stock > 0 %}
+        <p class="detail-stock">✦ &nbsp; In the boutique · {{ product.stock }} available</p>
+        <form action="{% url 'add_to_cart' product.id %}" method="post" class="detail-add-form">
+            {% csrf_token %}
+            <div class="detail-quantity">
+                <label for="product-quantity">Quantity</label>
+                <div class="quantity-control">
+                    <button type="button" aria-label="Decrease quantity"
+                            data-quantity-step="-1" data-quantity-for="product-quantity">−</button>
+                    <input id="product-quantity" name="quantity" type="number"
+                           min="1" max="{{ product.stock }}" value="1"
+                           data-stock-limit="{{ product.stock }}">
+                    <button type="button" aria-label="Increase quantity"
+                            data-quantity-step="1" data-quantity-for="product-quantity">+</button>
+                </div>
+            </div>
+            <button class="button button-maroon" type="submit">
+                ADD TO MY BAG <span>→</span>
+            </button>
+        </form>
+        {% else %}
+        <p class="detail-stock is-sold-out">This piece is currently sold out.</p>
+        {% endif %}
+        <div class="detail-notes">
+            <span>Carefully packed for its journey to you</span>
+            <span>Complimentary shipping on orders over ₹10,000</span>
+            <span>Cash on delivery available at checkout</span>
+        </div>
+        <a class="continue-link detail-back-link" href="{% url 'home' %}#collection">
+            ← &nbsp; Back to the collection
+        </a>
+    </div>
+</section>
+
+{% if related_products %}
+<section class="related-products section-shell">
+    <div class="section-heading">
+        <p class="eyebrow">MORE FROM THIS COLLECTION</p>
+        <h2>Chosen to <em>complement</em></h2>
+    </div>
+    <div class="product-grid">
+        {% for related in related_products %}
+        <article class="product-card">
+            <a class="related-image" href="{% url 'product_detail' related.id %}">
+                <img src="{{ related.image_url }}" alt="{{ related.name }}" loading="lazy">
+            </a>
+            <p class="product-category">{{ related.category }}</p>
+            <h3><a href="{% url 'product_detail' related.id %}">{{ related.name }}</a></h3>
+            <p class="product-price">₹{{ related.price|floatformat:0 }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

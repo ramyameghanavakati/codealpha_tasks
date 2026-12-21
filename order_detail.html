@@ -1,0 +1,61 @@
+{% extends "boutique/base.html" %}
+{% block title %}Order #{{ order.id }} | The Wishlist{% endblock %}
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">YOUR BOUTIQUE ACCOUNT</p>
+    <h1>Order <em>#{{ order.id }}</em></h1>
+    <p>Placed on {{ order.created_at|date:"j F Y" }}</p>
+</section>
+
+<section class="order-detail section-shell">
+    <div class="order-detail-heading">
+        <div>
+            <p class="eyebrow">ORDER STATUS</p>
+            <h2 class="order-status order-status-{{ order.status }}">
+                {{ order.get_status_display }}
+            </h2>
+        </div>
+        <a class="continue-link" href="{% url 'my_orders' %}">
+            ← &nbsp; Back to My Orders
+        </a>
+    </div>
+
+    <div class="order-detail-grid">
+        <section class="order-detail-panel" aria-labelledby="items-heading">
+            <h2 id="items-heading">Your pieces</h2>
+            {% for item in order.items.all %}
+            <article class="order-detail-item">
+                {% if item.product %}
+                <img src="{{ item.product.image_url }}" alt="{{ item.product_name }}">
+                {% else %}
+                <div class="order-item-image-placeholder" aria-hidden="true">❋</div>
+                {% endif %}
+                <div class="order-detail-item-name">
+                    <strong>{{ item.product_name }}</strong>
+                    <span>Quantity: {{ item.quantity }}</span>
+                    <span>₹{{ item.price|floatformat:2 }} each</span>
+                </div>
+                <strong class="order-detail-line-total">
+                    ₹{{ item.line_total|floatformat:2 }}
+                </strong>
+            </article>
+            {% empty %}
+            <p class="order-detail-muted">No items were recorded for this order.</p>
+            {% endfor %}
+
+            <div class="order-detail-total">
+                <span>Total · {{ order.get_payment_method_display }}</span>
+                <strong>₹{{ order.total_amount|floatformat:2 }}</strong>
+            </div>
+        </section>
+
+        <aside class="order-detail-panel delivery-panel">
+            <p class="eyebrow">DELIVERY DETAILS</p>
+            <h2>{{ order.full_name }}</h2>
+            <p>{{ order.shipping_address|linebreaksbr }}</p>
+            <p>{{ order.phone }}</p>
+            <p>{{ order.email }}</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}
